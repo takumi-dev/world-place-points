@@ -1,0 +1,16 @@
+{
+  "source": "Example coordinates",
+  "license": "CC0-1.0",
+  "places": [
+    {
+      "id": "sample:park",
+      "name": "Sample Park",
+      "lat": 51.5,
+      "lng": -0.1,
+      "aliases": [
+        "サンプル公園"
+      ],
+      "parent": "GB"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "FeatureCollection",
+  "source": "Example coordinates",
+  "license": "CC0-1.0",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "sample:gate",
+        "name": "South gate",
+        "parent": "GB"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1,
+          51.49
+        ]
+      }
+    }
+  ]
+}

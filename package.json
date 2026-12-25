@@ -1,0 +1,52 @@
+{
+  "name": "world-place-points",
+  "version": "0.1.0",
+  "description": "世界の代表座標をJSON・GeoJSONで拡張 / Extend offline reference points with your own data",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/takumi-dev/world-place-points.git"
+  },
+  "keywords": [
+    "coordinates",
+    "typescript",
+    "countries",
+    "geojson",
+    "offline"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./catalog": {
+      "types": "./dist/catalog.d.ts",
+      "import": "./dist/catalog.js"
+    },
+    "./areas": {
+      "types": "./dist/areas.d.ts",
+      "import": "./dist/areas.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.en.md",
+    "NOTICE.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc --module es2020 --target es2021 --strict --outDir .build src/catalog.ts && node tool/collect.mjs && tsc -p tsconfig.json && node -e \"import('./dist/index.js')\" && node tool/demo.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepack": "npm run build",
+    "prepare": "npm run build",
+    "check:examples": "tsc --strict --noEmit --module nodenext --target es2021 example/main.ts"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  },
+  "homepage": "https://takumi-dev.github.io/world-place-points/"
+}

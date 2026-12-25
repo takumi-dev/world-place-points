@@ -1,0 +1,12 @@
+{
+  "ggeo": {
+    "repo": "gavinr/world-countries-centroids",
+    "path": "dist/countries.geojson",
+    "blob": "0b6ac54039309b2cf1b943332a8279db8b8c5529"
+  },
+  "ne": {
+    "repo": "nvkelso/natural-earth-vector",
+    "path": "geojson/ne_50m_admin_0_countries.geojson",
+    "blob": "9d99f26dc470fcdbd08b062c813005acbdf73ccb"
+  }
+}
