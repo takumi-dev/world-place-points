@@ -19,3 +19,14 @@ console.log(
   local.nearest(51.501, -0.11, { parent: 'GB', maxKm: 3 }),
 );
 console.log(world.get('demo:park')); // undefined
+
+// Split a service area at the antimeridian. Positions are [longitude, latitude].
+import { createLocator as buildPacificLocator } from 'world-place-points/areas';
+const locatePacific = buildPacificLocator([{
+  properties: 'Pacific',
+  geometry: { type: 'MultiPolygon', coordinates: [
+    [[[179,-18],[180,-18],[180,-16],[179,-16],[179,-18]]],
+    [[[-180,-18],[-179,-18],[-179,-16],[-180,-16],[-180,-18]]],
+  ] },
+}]);
+console.log(locatePacific(-17, 179.5), locatePacific(-17, -179.5));

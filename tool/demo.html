@@ -9,9 +9,13 @@ main{max-width:1050px;margin:0 auto;padding:4vh 5%}header{display:flex;align-ite
 input,button,textarea,select{width:100%;border:1px solid #c6d2d2;border-radius:8px;color:inherit;accent-color:var(--accent);padding:9px 11px;font:400 16px/1.45 system-ui;background:#fafcfc}
 input[type=range]{padding:0}button,summary{cursor:pointer;font-weight:600;color:var(--accent)}button{width:auto;padding:8px 12px;font-size:14px;background:white}button:hover,button:focus-visible{background:#eef4f4;border-color:var(--accent)}label{display:block;font-size:14px;font-weight:600;margin-bottom:14px}label>*{margin-top:5px}b,.big{color:var(--accent)}.big{font-weight:700;font-size:26px;line-height:1.4}small{display:block;color:#526774;font-size:13px}div.row{padding:10px 0;border-top:1px solid #e1e7e7;overflow-wrap:anywhere}details,footer{margin-top:18px}textarea{resize:vertical}#code{font:14px/1.5 monospace;margin:14px 0}canvas{display:block;max-height:220px;max-width:100%;margin:0 auto 16px;border:1px solid #d8e1e2}mark{background:#ffde82;border-radius:3px}#preview{overflow-wrap:anywhere;white-space:pre-wrap;line-height:28px;font-size:18px;max-width:100%;border-left:2px solid var(--accent);padding-left:10px;margin:20px 0}#msg{margin-left:10px;font-size:13px}a{color:var(--accent)}
 @media(max-width:680px){section{grid-template-columns:1fr}main{padding:18px 4%}h1{margin-top:20px}}
+p.purpose{max-width:48em;line-height:1.65;margin:0 0 1em}h2.use-case{font-size:1.06rem;line-height:1.5;letter-spacing:normal;text-transform:none;margin:0 0 .35em;text-wrap:pretty}h2.use-case+p{margin-top:0;line-height:1.6}
 </style>
-<main><header>world-place-points<span>OFFLINE / 01</span></header>
-<h1>世界の地名データを拡張する</h1><p>国・地域を検索して、独自の地点を追加。編集内容はブラウザ内だけで処理されます。</p>
+<main><header>world-place-points<span>オフライン対応</span></header>
+<h1>世界の地名や登録地点を検索する</h1>
+<p class="purpose">国や地域の代表点に独自の地点を追加し、名前や別名、現在地からの距離で検索できます。店舗や観光スポットの一覧を手元のデータだけで作れます。</p>
+<h2 class="use-case">使用例　旅行ガイドに公園を追加して検索する</h2>
+<p>「追加して検索」を押すと、249件の地名データにサンプルの公園が加わります。変更はブラウザ内だけで有効です。</p>
 <section><form id="controls"><label>地名・ID・別名<input id="query" value="フランス" maxlength="80"></label><label>追加するデータ<textarea id="data" rows="10" maxlength="20000" spellcheck="false">{
   "source": "Example",
   "license": "CC0-1.0",
@@ -25,7 +29,7 @@ input[type=range]{padding:0}button,summary{cursor:pointer;font-weight:600;color:
   }]
 }</textarea></label><button id="add" type="button">追加して検索</button> <button id="reset" type="reset">初期値に戻す</button></form>
 <article aria-live="polite"><small id="count"></small><div id="result" class="big"></div><p id="note"></p><div id="list"></div></article></section>
-<details open><summary>TypeScript の使用例</summary><textarea aria-label="Code" id="code" rows="5" readonly></textarea><button id="copy">コードをコピー</button><span role="status" id="msg"></span></details>
+<details open><summary>TypeScript の使用例</summary><textarea aria-label="使用例" id="code" rows="5" readonly></textarea><button id="copy">コードをコピー</button><span role="status" id="msg"></span></details>
 <footer>入力したデータは保存されません。追加するたびに元のカタログから再構築します。<details><summary>出典・利用条件</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere"><!-- NOTICE --></pre></details></footer></main>
 <!-- SDK-LICENSE -->
 <script>
@@ -50,7 +54,7 @@ el('add').onclick=()=>{
  try{
  const data=parseDataset(JSON.parse(el('data').value))
  catalog=world.extend(data);extra=data;el('query').value=data.places[0].id;render()
- }catch(e){el('note').textContent='追加できませんでした。'+e.message}
+ }catch(e){el('note').textContent='追加できませんでした。JSONの形式、地点IDの重複、座標を確認してください。'}
 }
 el('query').oninput=render;controls.onreset=()=>setTimeout(()=>{catalog=world;extra=null;render()},0);render()
 </script></html>
