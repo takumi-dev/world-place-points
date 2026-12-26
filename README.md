@@ -8,6 +8,10 @@ Combine country and territory reference points with your own locations. Search o
 
 Add a park to the 249 built-in locations, then search by its alias. The change stays in the browser.
 
+Check the country code, representative coordinates and source. Select **スマホ幅の要約を見る** for a narrow preview of up to three results. Switch back for all fields.
+
+<img src="docs/views/compact.svg" width="360" alt="地域の代表点 · world-place-points">
+
 ## Quick start
 
 ```sh
