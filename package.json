@@ -1,7 +1,7 @@
 {
   "name": "world-place-points",
   "version": "0.1.0",
-  "description": "世界の代表座標をJSON・GeoJSONで拡張 / Extend offline reference points with your own data",
+  "description": "Offline country and territory reference points, custom JSON and GeoJSON location catalogs",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -36,7 +36,8 @@
     "dist",
     "LICENSE",
     "README.ja.md",
-    "NOTICE.md"
+    "NOTICE.md",
+    "tool/sources.json"
   ],
   "sideEffects": false,
   "scripts": {
@@ -49,5 +50,11 @@
   "devDependencies": {
     "typescript": "5.9.3"
   },
-  "homepage": "https://takumi-dev.github.io/world-place-points/"
+  "homepage": "https://takumi-dev.github.io/world-place-points/",
+  "bugs": {
+    "url": "https://github.com/takumi-dev/world-place-points/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }
